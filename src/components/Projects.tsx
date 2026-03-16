@@ -9,6 +9,7 @@ interface Project {
   category: string;
   description: string;
   link: string;
+  image: string;
 }
 
 const projects: Project[] = [
@@ -18,6 +19,7 @@ const projects: Project[] = [
     category: "Open API",
     description: "The RESTful Pokémon API. A comprehensive database for all things Pokémon.",
     link: "https://pokeapi.co/",
+    image: "/projects/pokeapi.png",
   },
   {
     id: 2,
@@ -25,6 +27,7 @@ const projects: Project[] = [
     category: "Open Source",
     description: "Virtual whiteboard for sketching hand-drawn like diagrams. Fully open source.",
     link: "https://excalidraw.com/",
+    image: "/projects/excalidraw.png",
   },
   {
     id: 3,
@@ -32,6 +35,7 @@ const projects: Project[] = [
     category: "Dev Tool",
     description: "Free fake and reliable API for testing and prototyping user interfaces.",
     link: "https://jsonplaceholder.typicode.com/",
+    image: "/projects/jsonplaceholder.png",
   },
   {
     id: 4,
@@ -39,6 +43,7 @@ const projects: Project[] = [
     category: "Open API",
     description: "The internet's biggest collection of open source dog pictures.",
     link: "https://dog.ceo/dog-api/",
+    image: "/projects/dogapi.png",
   },
 ];
 
@@ -95,22 +100,28 @@ export default function Projects() {
               {/* Decorative gradient orb on hover */}
               <div className="absolute -top-20 -right-20 w-64 h-64 bg-white/5 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
               
-              <div className="flex justify-between items-start mb-24">
+              <div className="flex justify-between items-start mb-20 relative z-10">
                 <span className="text-xs font-medium tracking-widest uppercase text-white/50 bg-white/5 px-3 py-1 rounded-full border border-white/10 group-hover:bg-white/10 group-hover:text-white transition-colors duration-300">
                   {project.category}
                 </span>
-                <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-white group-hover:text-black transition-all duration-300 ease-out transform group-hover:scale-110">
+                <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-white group-hover:text-black transition-all duration-300 ease-out transform group-hover:scale-110 shrink-0">
                   <ArrowUpRight className="w-5 h-5 opacity-50 group-hover:opacity-100 transition-opacity" />
                 </div>
               </div>
               
-              <div className="relative z-10 text-white">
-                <h3 className="text-3xl font-semibold mb-3 tracking-tight group-hover:translate-x-2 transition-transform duration-300">
-                  {project.title}
-                </h3>
-                <p className="text-white/60 font-light leading-relaxed max-w-md group-hover:text-white/80 transition-colors duration-300">
-                  {project.description}
-                </p>
+              <div className="relative z-10 text-white flex flex-col sm:flex-row gap-6 items-start sm:items-center">
+                <div className="w-20 h-20 rounded-2xl overflow-hidden shrink-0 border border-white/10 group-hover:border-white/30 transition-all duration-500 shadow-2xl relative">
+                   <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10 pointer-events-none" />
+                   <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                </div>
+                <div>
+                  <h3 className="text-3xl font-semibold mb-2 tracking-tight group-hover:translate-x-1 transition-transform duration-300">
+                    {project.title}
+                  </h3>
+                  <p className="text-white/60 font-light leading-relaxed max-w-md group-hover:text-white/80 transition-colors duration-300">
+                    {project.description}
+                  </p>
+                </div>
               </div>
             </motion.div>
           ))}
